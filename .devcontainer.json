@@ -5,7 +5,7 @@
   // Update the 'dockerComposeFile' list if you have more compose files or use different names.
   "service": "phpdev",
   // Default path to open when attaching to a new container.
-  "workspaceFolder": "/opt/code",
+  "workspaceFolder": "/opt/projekt",
   // Set *default* container specific settings.json values on container create.
   "settings": {
     "php.executablePath": "/usr/local/bin/php",
