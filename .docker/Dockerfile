@@ -52,8 +52,8 @@ RUN docker-php-ext-install -j$(nproc)   \
 RUN pecl install xdebug; docker-php-ext-enable gd mysqli curl xdebug
 # copy the Composer PHAR from the Composer image into the PHP image
 COPY --from=composer /usr/bin/composer /usr/bin/composer
-WORKDIR /opt/code
-COPY ./code/ .
+WORKDIR /opt/projekt
+COPY ./projekt/ .
 # Smoke test
 RUN echo "PHP Version:" "$(php -v)"
 RUN echo "Composer Version:" "$(composer --version)"
@@ -100,7 +100,7 @@ RUN docker-php-source extract && \
     echo "sendmail_path = \"/usr/bin/msmtp -C /etc/msmtprc -t\"" >> $PHP_INI_DIR/conf.d/sendmail.ini && \
     # Log Config
     echo "log_errors = On" >> $PHP_INI_DIR/conf.d/log.ini && \
-    echo "error_log=/opt/code/php-errors.log" >> $PHP_INI_DIR/conf.d/log.ini && \
+    echo "error_log=/opt/projekt/php-errors.log" >> $PHP_INI_DIR/conf.d/log.ini && \
     docker-php-source delete
-CMD [ "/usr/local/bin/php", "-S", "0.0.0.0:8888", "-t", "/opt/code/"]
+CMD [ "/usr/local/bin/php", "-S", "0.0.0.0:8888", "-t", "/opt/projekt/"]
 EXPOSE 8888

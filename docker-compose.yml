@@ -27,7 +27,7 @@ services:
       MAIL_FROM: "webdev@docker.local"
     volumes:
       - ./.docker/msmtprc:/etc/msmtprc:ro
-      - ./code:/opt/code
+      - ./projekt:/opt/projekt
     ports:
       - "${PHP_PORT}:8888"
     expose:
